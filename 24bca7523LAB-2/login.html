@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1bc5dd 0%, #7d72ea 50%, #e126ff 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 380px;
+      padding: 45px 40px 35px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-card h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid #d9d9d9;
+      padding-bottom: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .input-wrapper:focus-within {
+      border-bottom-color: #7d72ea;
+    }
+
+    /* Pure CSS User Icon */
+    .icon-user {
+      width: 15px;
+      height: 15px;
+      margin-right: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-user::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 4.5px;
+      width: 6px;
+      height: 6px;
+      background: #adadad;
+      border-radius: 50%;
+    }
+
+    .icon-user::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      left: 1.5px;
+      width: 12px;
+      height: 6px;
+      background: #adadad;
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* Pure CSS Lock Icon */
+    .icon-lock {
+      width: 15px;
+      height: 15px;
+      margin-right: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-lock::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 3.5px;
+      width: 8px;
+      height: 6px;
+      border: 1.8px solid #adadad;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      box-sizing: border-box;
+    }
+
+    .icon-lock::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      left: 2px;
+      width: 11px;
+      height: 8px;
+      background: #adadad;
+      border-radius: 2px;
+    }
+
+    .input-wrapper input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #333333;
+      background: transparent;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #adadad;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -12px;
+      margin-bottom: 28px;
+    }
+
+    .forgot-password a {
+      font-size: 11px;
+      color: #666666;
+      text-decoration: none;
+    }
+
+    .forgot-password a:hover {
+      color: #7d72ea;
+    }
+
+    /* Button shares the exact same gradient as the body */
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #1bc5dd 0%, #7d72ea 50%, #e126ff 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .login-btn:hover {
+      opacity: 0.9;
+    }
+
+    .social-section {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .social-section p {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 15px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.1);
+    }
+
+    .facebook {
+      background-color: #3b5998;
+    }
+
+    .twitter {
+      background-color: #1da1f2;
+    }
+
+    .google {
+      background-color: #ea4335;
+    }
+
+    .signup-footer {
+      text-align: center;
+      margin-top: 75px;
+    }
+
+    .signup-footer p {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .signup-footer a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333333;
+      text-decoration: none;
+    }
+
+    .signup-footer a:hover {
+      color: #7d72ea;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h2>Login</h2>
+    <form action="#">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <span class="icon-user" aria-hidden="true"></span>
+          <input type="text" id="username" placeholder="Type your username" required>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="icon-lock" aria-hidden="true"></span>
+          <input type="password" id="password" placeholder="Type your password" required>
+        </div>
+      </div>
+      <div class="forgot-password">
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit" class="login-btn">LOGIN</button>
+    </form>
+    <div class="social-section">
+      <p>Or Sign Up Using</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="facebook" aria-label="Facebook">f</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="twitter" aria-label="Twitter">𝕏</a>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="google" aria-label="Google">G</a>
+      </div>
+    </div>
+    <div class="signup-footer">
+      <p>Or Sign Up Using</p>
+      <a href="#">SIGN UP</a>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
